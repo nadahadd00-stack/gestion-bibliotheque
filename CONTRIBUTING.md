@@ -29,21 +29,10 @@ Merci de contribuer à ce projet ! Voici les règles à suivre.
 
 ## Règles
 
-- Ne poussez jamais directement sur `main`.
-
-- Une pull request = un sujet, de préférence moins de 300 lignes.
-
-- Ne committez jamais de mot de passe, de clé ou de fichier `.env`.
-
-- Le programme doit s'exécuter avant toute demande de revue :
-  `python -m bibliotheque.main`.
-
-- Tous les tests doivent passer avant toute demande de revue : `pytest`.
-
+- Tous les tests doivent passer avant toute demande de revue : `make test`.
 - Toute nouvelle fonctionnalité ou correction de bug s'accompagne d'un test.
-
-- La couverture ne doit pas descendre sous 80 % :
-  `pytest --cov=bibliotheque --cov-fail-under=80`.
+- La couverture ne doit pas descendre sous 80 % : `make check`.
+- Les commandes du projet passent par le `Makefile` (`make` affiche l'aide) ; ne les copiez pas à la main dans un autre outil, appelez les cibles.
 
 
 \## Signaler un problème
