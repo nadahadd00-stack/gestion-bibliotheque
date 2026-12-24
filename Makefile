@@ -32,8 +32,8 @@ help:
 
 venv: .venv
 # Fichier témoin : réinstalle seulement si requirements-dev.txt a changé
-.venv/.installed: requirements-dev.txt | .venv
-	$(BIN)/python -m pip install -r requirements-dev.txt
+.venv/.installed: pyproject.toml | .venv
+	$(BIN)/python -m pip install -e ".[dev]"
 	PowerShell -NoProfile -Command "New-Item -ItemType File -Force -Path '.venv/.installed' | Out-Null"
 
 install: .venv/.installed
