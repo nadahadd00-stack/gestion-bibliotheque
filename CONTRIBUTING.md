@@ -15,7 +15,7 @@ Merci de contribuer à ce projet ! Voici les règles à suivre.
 &#x20;  `fix/nom-court` ou `docs/nom-court`.
 
 3. Faites des commits atomiques, avec des messages au format
-   `type: résumé` (`feat`, `fix`, `docs`, `chore`, `test`).
+   `type: résumé` (`feat`, `fix`, `docs`, `build`, `chore`, `test`).
 
 4\. Poussez votre branche et ouvrez une pull request vers `main`.
 
@@ -33,6 +33,8 @@ Merci de contribuer à ce projet ! Voici les règles à suivre.
 - Toute nouvelle fonctionnalité ou correction de bug s'accompagne d'un test.
 - La couverture ne doit pas descendre sous 80 % : `make check`.
 - Les commandes du projet passent par le `Makefile` (`make` affiche l'aide) ; ne les copiez pas à la main dans un autre outil, appelez les cibles.
+- Avant de proposer une version : `make dist-check` doit réussir.
+- Le numéro de version ne se modifie qu'à un seul endroit (`bibliotheque/__init__.py`) et suit le versionnement sémantique ; chaque version est marquée par un tag annoté `vX.Y.Z`.
 
 
 \## Signaler un problème
