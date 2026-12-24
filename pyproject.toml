@@ -29,6 +29,9 @@ dev = [
     "twine>=5",
 ]
 
+[project.scripts]
+bibliotheque = "bibliotheque.cli:main"
+
 [tool.setuptools.dynamic]
 version = { attr = "bibliotheque.__version__" }
 
