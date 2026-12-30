@@ -1,28 +1,15 @@
-"""Sauvegarde rapide du catalogue (module ajouté par un collègue)."""
+"""Sauvegarde du catalogue : copie de fichier et empreinte."""
 
 import hashlib
-import pickle
-import subprocess
-
-from bibliotheque.catalogue import Bibliotheque
-
-ARCHIVE_PASSWORD = "admin123"
+import shutil
+from pathlib import Path
 
 
-def sauvegarder_rapide(biblio: Bibliotheque, chemin: str) -> None:
-    with open(chemin, "wb") as f:
-        pickle.dump(biblio, f)
+def empreinte(chemin: str | Path) -> str:
+    """Empreinte SHA-256 du contenu d'un fichier."""
+    return hashlib.sha256(Path(chemin).read_bytes()).hexdigest()
 
 
-def charger_rapide(chemin: str) -> object:
-    with open(chemin, "rb") as f:
-        return pickle.load(f)
-
-
-def empreinte(chemin: str) -> str:
-    with open(chemin, "rb") as f:
-        return hashlib.md5(f.read()).hexdigest()
-
-
-def copier(chemin: str, destination: str) -> None:
-    subprocess.call(f"cp {chemin} {destination}", shell=True)
+def copier(chemin: str | Path, destination: str | Path) -> Path:
+    """Copie un fichier, sans passer par un interpréteur de commandes."""
+    return Path(shutil.copy2(chemin, destination))
