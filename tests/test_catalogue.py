@@ -1,5 +1,6 @@
 import pytest
 
+
 def test_catalogue_vide():
     from bibliotheque.catalogue import Bibliotheque
     assert len(Bibliotheque()) == 0
@@ -24,12 +25,12 @@ def test_nombre_disponibles(biblio):
 
 
 def test_trier_par_titre(biblio):
-    titres = [l.titre for l in biblio.trier_par_titre()]
+    titres = [livre.titre for livre in biblio.trier_par_titre()]
     assert titres == sorted(titres)
 
 
 def test_trier_par_titre_inverse(biblio):
-    titres = [l.titre for l in biblio.trier_par_titre(inverse=True)]
+    titres = [livre.titre for livre in biblio.trier_par_titre(inverse=True)]
     assert titres == sorted(titres, reverse=True)
 
 
@@ -71,8 +72,7 @@ def test_rechercher_par_titre(biblio, mot, attendu):
 
 @pytest.mark.skip(reason="exemple de marqueur skip : fonctionnalité non prévue")
 def test_exemple_skip():
-    assert False
-
+    raise AssertionError("jamais exécuté")
 
 @pytest.mark.xfail(reason="exemple de xfail : la recherche ignore les accents (limite connue)")
 def test_recherche_sans_accent(biblio):

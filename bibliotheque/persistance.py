@@ -1,18 +1,26 @@
 import json
+
 from bibliotheque.catalogue import Bibliotheque
 from bibliotheque.livre import Livre
 
+
 def sauvegarder_json(biblio, chemin):
-    """Ecrit le catalogue dans un fichier JSON.""" 
+    """Ecrit le catalogue dans un fichier JSON."""
     donnees = [
-        {"isbn": l.isbn, "titre": l.titre, "auteur": l.auteur, "disponible": l.disponible}
-        for l in biblio.livres
+        {
+            "isbn": livre.isbn,
+            "titre": livre.titre,
+            "auteur": livre.auteur,
+            "disponible": livre.disponible,
+        }
+        for livre in biblio.livres
     ]
     with open(chemin, "w", encoding="utf-8") as f:
         json.dump(donnees, f, ensure_ascii=False, indent=2)
 
+
 def charger_json(chemin):
-    """Relit un catalogue depuis un fichier JSON.""" 
+    """Relit un catalogue depuis un fichier JSON."""
     biblio = Bibliotheque()
     with open(chemin, encoding="utf-8") as f:
         for d in json.load(f):

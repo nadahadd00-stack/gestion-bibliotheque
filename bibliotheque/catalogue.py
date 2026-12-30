@@ -1,3 +1,4 @@
+
 class Bibliotheque:
     """Catalogue de livres."""
 
@@ -8,7 +9,7 @@ class Bibliotheque:
         self._livres.append(livre)
 
     def livres_disponibles(self):
-        return [l for l in self._livres if l.disponible]
+        return [livre for livre in self._livres if livre.disponible]
 
     def rechercher_par_isbn(self, isbn):
         for livre in self._livres:
@@ -17,7 +18,11 @@ class Bibliotheque:
         return None
 
     def rechercher_par_auteur(self, auteur):
-        return [l for l in self._livres if l.auteur.lower() == auteur.lower()]
+        return [
+            livre
+            for livre in self._livres
+            if livre.auteur.lower() == auteur.lower()
+        ]
 
     def nombre_disponibles(self):
         return len(self.livres_disponibles())
@@ -25,12 +30,18 @@ class Bibliotheque:
     def nombre_empruntes(self):
         return len(self._livres) - self.nombre_disponibles()
 
-
     def trier_par_titre(self, inverse=False):
-        return sorted(self._livres, key=lambda l: l.titre, reverse=inverse)
+        return sorted(
+            self._livres,
+            key=lambda livre: livre.titre,
+            reverse=inverse,
+        )
 
     def supprimer(self, isbn):
-        """Supprime un livre à partir de son ISBN et retourne True si la suppression réussit, False sinon."""
+        """Supprime un livre à partir de son ISBN.
+
+        Retourne True si la suppression réussit, False sinon.
+        """
         livre = self.rechercher_par_isbn(isbn)
         if livre is None:
             return False
@@ -46,4 +57,8 @@ class Bibliotheque:
 
     def rechercher_par_titre(self, mot):
         mot = mot.lower()
-        return [l for l in self._livres if mot in l.titre.lower()]
+        return [
+            livre
+            for livre in self._livres
+            if mot in livre.titre.lower()
+        ]
