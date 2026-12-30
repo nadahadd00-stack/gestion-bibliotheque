@@ -99,3 +99,12 @@ def test_livres_disponibles(biblio):
 
     assert len(livres) == 2
     assert all(livre.disponible for livre in livres)
+
+
+def test_titre_de(biblio):
+    assert biblio.titre_de("978-2-07-036822-8") == "La Peste"
+
+
+def test_titre_de_isbn_inconnu(biblio):
+    with pytest.raises(KeyError):
+        biblio.titre_de("000")

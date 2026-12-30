@@ -42,6 +42,15 @@ class Bibliotheque:
         self._livres.remove(livre)
         return True
 
+    def titre_de(self, isbn: str) -> str:
+        """Titre du livre d'ISBN donné ; lève KeyError si l'ISBN est inconnu."""
+        livre = self.rechercher_par_isbn(isbn)
+
+        if livre is None:
+            raise KeyError(isbn)
+
+        return livre.titre
+
     @property
     def livres(self) -> list[Livre]:
         return list(self._livres)
