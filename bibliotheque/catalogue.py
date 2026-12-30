@@ -1,42 +1,41 @@
+from bibliotheque.livre import Livre
+
+
 class Bibliotheque:
     """Catalogue de livres."""
 
-    def __init__(self):
-        self._livres = []
+    def __init__(self) -> None:
+        self._livres: list[Livre] = []
 
-    def ajouter(self, livre):
+    def ajouter(self, livre: Livre) -> None:
         self._livres.append(livre)
 
-    def livres_disponibles(self):
+    def livres_disponibles(self) -> list[Livre]:
         return [livre for livre in self._livres if livre.disponible]
 
-    def rechercher_par_isbn(self, isbn):
+    def rechercher_par_isbn(self, isbn: str) -> Livre | None:
         for livre in self._livres:
             if livre.isbn == isbn:
                 return livre
         return None
 
-    def rechercher_par_auteur(self, auteur):
+    def rechercher_par_auteur(self, auteur: str) -> list[Livre]:
         return [livre for livre in self._livres if livre.auteur.lower() == auteur.lower()]
 
-    def nombre_disponibles(self):
+    def nombre_disponibles(self) -> int:
         return len(self.livres_disponibles())
 
-    def nombre_empruntes(self):
+    def nombre_empruntes(self) -> int:
         return len(self._livres) - self.nombre_disponibles()
 
-    def trier_par_titre(self, inverse=False):
+    def trier_par_titre(self, inverse: bool = False) -> list[Livre]:
         return sorted(
             self._livres,
             key=lambda livre: livre.titre,
             reverse=inverse,
         )
 
-    def supprimer(self, isbn):
-        """Supprime un livre à partir de son ISBN.
-
-        Retourne True si la suppression réussit, False sinon.
-        """
+    def supprimer(self, isbn: str) -> bool:
         livre = self.rechercher_par_isbn(isbn)
         if livre is None:
             return False
@@ -44,12 +43,12 @@ class Bibliotheque:
         return True
 
     @property
-    def livres(self):
+    def livres(self) -> list[Livre]:
         return list(self._livres)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._livres)
 
-    def rechercher_par_titre(self, mot):
+    def rechercher_par_titre(self, mot: str) -> list[Livre]:
         mot = mot.lower()
         return [livre for livre in self._livres if mot in livre.titre.lower()]

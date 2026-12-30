@@ -2,7 +2,7 @@ from bibliotheque.catalogue import Bibliotheque
 from bibliotheque.livre import Livre
 
 
-def main():
+def main() -> None:
     biblio = Bibliotheque()
 
     biblio.ajouter(Livre("978-2-07-040850-4", "Le Petit Prince", "Antoine de Saint-Exupéry"))
@@ -11,12 +11,14 @@ def main():
 
     print("=== Bibliothèque ===")
     print(f"{len(biblio)} livres au catalogue")
+
     for livre in biblio.livres:
         print(f" - {livre}")
 
-    livre = biblio.rechercher_par_isbn("978-2-07-036822-8")
-    if livre is not None:
-        livre.emprunter()
+    a_emprunter = biblio.rechercher_par_isbn("978-2-07-036822-8")
+
+    if a_emprunter is not None:
+        a_emprunter.emprunter()
 
     print("Livres d'Albert Camus :")
     for livre in biblio.rechercher_par_auteur("Albert Camus"):
