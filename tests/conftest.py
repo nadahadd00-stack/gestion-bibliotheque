@@ -1,4 +1,5 @@
 import pytest
+
 from bibliotheque.catalogue import Bibliotheque
 from bibliotheque.livre import Livre
 
@@ -21,4 +22,3 @@ def biblio():
     # Nettoyage (teardown)
     isbns = [livre.isbn for livre in b.livres]
     assert len(isbns) == len(set(isbns)), "ISBN en double dans le catalogue"
-

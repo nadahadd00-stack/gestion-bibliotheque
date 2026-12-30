@@ -32,3 +32,6 @@ catalogue.json
 # Outils d'automatisation
 .tox/
 .nox/
+.ruff_cache/
+coverage.xml
+.scannerwork/

@@ -1,7 +1,9 @@
 import pytest
 
+
 def test_catalogue_vide():
     from bibliotheque.catalogue import Bibliotheque
+
     assert len(Bibliotheque()) == 0
 
 
@@ -24,12 +26,12 @@ def test_nombre_disponibles(biblio):
 
 
 def test_trier_par_titre(biblio):
-    titres = [l.titre for l in biblio.trier_par_titre()]
+    titres = [livre.titre for livre in biblio.trier_par_titre()]
     assert titres == sorted(titres)
 
 
 def test_trier_par_titre_inverse(biblio):
-    titres = [l.titre for l in biblio.trier_par_titre(inverse=True)]
+    titres = [livre.titre for livre in biblio.trier_par_titre(inverse=True)]
     assert titres == sorted(titres, reverse=True)
 
 
@@ -69,14 +71,16 @@ def test_rechercher_par_auteur(biblio, auteur, attendu):
 def test_rechercher_par_titre(biblio, mot, attendu):
     assert len(biblio.rechercher_par_titre(mot)) == attendu
 
+
 @pytest.mark.skip(reason="exemple de marqueur skip : fonctionnalité non prévue")
 def test_exemple_skip():
-    assert False
+    raise AssertionError("jamais exécuté")
 
 
 @pytest.mark.xfail(reason="exemple de xfail : la recherche ignore les accents (limite connue)")
 def test_recherche_sans_accent(biblio):
     assert len(biblio.rechercher_par_titre("etranger")) == 1
+
 
 def test_nombre_empruntes(biblio):
     assert biblio.nombre_empruntes() == 0
@@ -84,6 +88,7 @@ def test_nombre_empruntes(biblio):
     biblio.rechercher_par_isbn("978-2-07-036822-8").emprunter()
 
     assert biblio.nombre_empruntes() == 1
+
 
 def test_livres_disponibles(biblio):
     assert len(biblio.livres_disponibles()) == 3
@@ -95,3 +100,11 @@ def test_livres_disponibles(biblio):
     assert len(livres) == 2
     assert all(livre.disponible for livre in livres)
 
+
+def test_titre_de(biblio):
+    assert biblio.titre_de("978-2-07-036822-8") == "La Peste"
+
+
+def test_titre_de_isbn_inconnu(biblio):
+    with pytest.raises(KeyError):
+        biblio.titre_de("000")

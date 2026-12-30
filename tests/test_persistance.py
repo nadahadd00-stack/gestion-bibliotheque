@@ -1,5 +1,6 @@
 import json
 from unittest.mock import mock_open, patch
+
 from bibliotheque.persistance import charger_json, sauvegarder_json
 
 
@@ -27,17 +28,14 @@ def test_contenu_json(biblio, tmp_path):
     assert donnees[0]["titre"] == "Le Petit Prince"
     assert "Saint-Exupéry" in fichier.read_text(encoding="utf-8")
 
+
 def test_charger_avec_open_simule():
     contenu = '[{"isbn": "1", "titre": "T", "auteur": "A", "disponible": false}]'
 
     with patch("builtins.open", mock_open(read_data=contenu)) as faux_open:
         biblio = charger_json("fichier_qui_n_existe_pas.json")
 
-    faux_open.assert_called_once_with(
-        "fichier_qui_n_existe_pas.json",
-        encoding="utf-8"
-    )
+    faux_open.assert_called_once_with("fichier_qui_n_existe_pas.json", encoding="utf-8")
 
     assert len(biblio) == 1
     assert biblio.rechercher_par_isbn("1").disponible is False
-
