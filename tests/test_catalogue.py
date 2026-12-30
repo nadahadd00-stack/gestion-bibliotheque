@@ -3,6 +3,7 @@ import pytest
 
 def test_catalogue_vide():
     from bibliotheque.catalogue import Bibliotheque
+
     assert len(Bibliotheque()) == 0
 
 
@@ -70,13 +71,16 @@ def test_rechercher_par_auteur(biblio, auteur, attendu):
 def test_rechercher_par_titre(biblio, mot, attendu):
     assert len(biblio.rechercher_par_titre(mot)) == attendu
 
+
 @pytest.mark.skip(reason="exemple de marqueur skip : fonctionnalité non prévue")
 def test_exemple_skip():
     raise AssertionError("jamais exécuté")
 
+
 @pytest.mark.xfail(reason="exemple de xfail : la recherche ignore les accents (limite connue)")
 def test_recherche_sans_accent(biblio):
     assert len(biblio.rechercher_par_titre("etranger")) == 1
+
 
 def test_nombre_empruntes(biblio):
     assert biblio.nombre_empruntes() == 0
@@ -84,6 +88,7 @@ def test_nombre_empruntes(biblio):
     biblio.rechercher_par_isbn("978-2-07-036822-8").emprunter()
 
     assert biblio.nombre_empruntes() == 1
+
 
 def test_livres_disponibles(biblio):
     assert len(biblio.livres_disponibles()) == 3
@@ -94,4 +99,3 @@ def test_livres_disponibles(biblio):
 
     assert len(livres) == 2
     assert all(livre.disponible for livre in livres)
-

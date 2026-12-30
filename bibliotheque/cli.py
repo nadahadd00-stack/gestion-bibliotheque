@@ -1,4 +1,5 @@
 """Interface en ligne de commande : commande `bibliotheque`."""
+
 import argparse
 import sys
 from pathlib import Path
@@ -19,7 +20,9 @@ def creer_parser():
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument(
-        "-f", "--fichier", default=FICHIER_PAR_DEFAUT,
+        "-f",
+        "--fichier",
+        default=FICHIER_PAR_DEFAUT,
         help=f"fichier JSON du catalogue (défaut : {FICHIER_PAR_DEFAUT})",
     )
     sous = parser.add_subparsers(dest="commande", required=True)
@@ -36,9 +39,11 @@ def creer_parser():
     groupe.add_argument("--titre", help="mot contenu dans le titre")
     groupe.add_argument("--auteur", help="nom exact de l'auteur")
 
-    for nom, aide in (("emprunter", "emprunte un livre"),
-                      ("rendre", "rend un livre"),
-                      ("supprimer", "supprime un livre")):
+    for nom, aide in (
+        ("emprunter", "emprunte un livre"),
+        ("rendre", "rend un livre"),
+        ("supprimer", "supprime un livre"),
+    ):
         p = sous.add_parser(nom, help=aide)
         p.add_argument("isbn")
 

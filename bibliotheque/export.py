@@ -7,9 +7,4 @@ def exporter_csv(biblio, chemin):
         writer.writerow(["isbn", "titre", "auteur", "disponible"])
 
         for livre in biblio.livres:
-            writer.writerow([
-                livre.isbn,
-                livre.titre,
-                livre.auteur,
-                livre.disponible
-            ])
+            writer.writerow([livre.isbn, livre.titre, livre.auteur, livre.disponible])

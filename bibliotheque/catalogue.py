@@ -1,4 +1,3 @@
-
 class Bibliotheque:
     """Catalogue de livres."""
 
@@ -18,11 +17,7 @@ class Bibliotheque:
         return None
 
     def rechercher_par_auteur(self, auteur):
-        return [
-            livre
-            for livre in self._livres
-            if livre.auteur.lower() == auteur.lower()
-        ]
+        return [livre for livre in self._livres if livre.auteur.lower() == auteur.lower()]
 
     def nombre_disponibles(self):
         return len(self.livres_disponibles())
@@ -57,8 +52,4 @@ class Bibliotheque:
 
     def rechercher_par_titre(self, mot):
         mot = mot.lower()
-        return [
-            livre
-            for livre in self._livres
-            if mot in livre.titre.lower()
-        ]
+        return [livre for livre in self._livres if mot in livre.titre.lower()]
