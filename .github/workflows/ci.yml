@@ -19,10 +19,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: make quality
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - run: make quality workflows
 
   tests:
     runs-on: ubuntu-latest
@@ -31,9 +35,25 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
+
     steps:
       - uses: actions/checkout@v6
+
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
       - run: make check
+
+      - name: Résumé de couverture
+        if: matrix.python-version == '3.12'
+        run: .venv/bin/python -m coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: matrix.python-version == '3.12'
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          retention-days: 14
