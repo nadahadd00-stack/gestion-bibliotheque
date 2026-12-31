@@ -1,4 +1,5 @@
 # Gestion de bibliothèque
+![CI](https://github.com/nadahadd00-stack/gestion-bibliotheque/actions/workflows/ci.yml/badge.svg)
 
 Projet fil rouge du module d'ingénierie logicielle.
 
@@ -59,6 +60,13 @@ make clean      # supprime les fichiers générés
 ```
 
 Tester sur plusieurs versions de Python : `tox` (ou `nox`).
+
+## Intégration continue
+
+Le workflow GitHub Actions vérifie automatiquement la qualité du code et exécute les tests.
+Les tests sont exécutés sur Python 3.10, 3.11, 3.12 et 3.13.
+La protection de la branche main bloque la fusion si les vérifications obligatoires échouent.
+La création d'un tag de version (vX.Y.Z) déclenche automatiquement le workflow de release.
 
 ## Versions
 
