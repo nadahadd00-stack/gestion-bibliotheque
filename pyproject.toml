@@ -30,6 +30,7 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.10",
     "bandit[toml]>=1.7",
+    "check-jsonschema>=0.29",
     "tox>=4",
     "nox>=2024",
 ]

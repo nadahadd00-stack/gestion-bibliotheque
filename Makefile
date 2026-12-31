@@ -1,4 +1,3 @@
-
 # Makefile : automatisation du projet Gestion de bibliothèque
 # Utilisation : make <cible> (make seul affiche l'aide)
 
@@ -14,7 +13,7 @@ SOURCES = bibliotheque tests
 
 .DEFAULT_GOAL := help
 
-.PHONY: help venv install test cov lint format typecheck security quality check run build dist-check clean all
+.PHONY: help venv install test cov lint format typecheck security quality workflows check run build dist-check clean all
 
 help:
 	@echo "Cibles disponibles :"
@@ -27,6 +26,7 @@ help:
 	@echo "  make typecheck  vérifie les types avec Mypy"
 	@echo "  make security   analyse de sécurité avec Bandit"
 	@echo "  make quality    lance tous les contrôles qualité"
+	@echo "  make workflows  valide les fichiers GitHub Actions"
 	@echo "  make check      quality + tests avec couverture"
 	@echo "  make run        lance le programme"
 	@echo "  make build      construit le paquet"
@@ -41,7 +41,7 @@ venv: .venv
 
 .venv/.installed: pyproject.toml | .venv
 	$(BIN)/python -m pip install -e ".[dev]"
-	PowerShell -NoProfile -Command "New-Item -ItemType File -Force -Path '.venv/.installed' | Out-Null"
+	$(BIN)/python -c "from pathlib import Path; Path('.venv/.installed').touch()"
 
 install: .venv/.installed
 
@@ -63,6 +63,9 @@ typecheck: install
 
 security: install
 	$(BIN)/bandit -c pyproject.toml -r bibliotheque -q
+
+workflows: install
+	$(BIN)/check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
 
 quality: install
 	$(BIN)/ruff check $(SOURCES)
