@@ -1,5 +1,3 @@
-
-
 \# Journal des modifications
 
 
@@ -7,6 +5,24 @@
 Format inspiré de Keep a Changelog.
 
 Les versions suivent le versionnement sémantique.
+
+
+
+
+
+\## \[0.3.0] - 2026-12-10
+
+
+
+\### Ajouté
+
+\- Intégration continue avec GitHub Actions : workflow CI (qualité, tests sur Python 3.10 à 3.13, couverture) et workflow Release (construction du paquet, release GitHub sur tag v\*).
+
+\- Cible Make workflows : validation des fichiers .github/.
+
+\- Mises à jour automatiques des dépendances et des actions (Dependabot).
+
+
 
 
 
@@ -45,6 +61,4 @@ Les versions suivent le versionnement sémantique.
 \- Paquet installable avec pyproject.toml.
 
 \- Commande bibliotheque.
-
-
 
