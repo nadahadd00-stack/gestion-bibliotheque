@@ -24,7 +24,7 @@ Prérequis : Python 3.10 ou supérieur.
 Depuis un paquet construit (`make build`) :
 
 ```bash
-pip install dist/gestion_bibliotheque-0.1.0-py3-none-any.whl
+pip install dist/gestion_bibliotheque_nadahadd_2026-0.3.0-py3-none-any.whl
 ```
 
 Pour développer (installation « éditable »), dans un environnement virtuel (Windows CMD) :
