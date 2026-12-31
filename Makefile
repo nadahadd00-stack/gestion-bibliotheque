@@ -66,6 +66,9 @@ security: install
 
 workflows: install
 	$(BIN)/check-jsonschema --builtin-schema vendor.github-workflows .github/workflows/*.yml
+	$(BIN)/check-jsonschema --builtin-schema vendor.dependabot .github/dependabot.yml
+
+quality: install
 
 quality: install
 	$(BIN)/ruff check $(SOURCES)

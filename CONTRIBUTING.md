@@ -43,3 +43,7 @@ Ouvrez une issue en décrivant le comportement attendu, le comportement
 
 observé et les étapes pour le reproduire.
 
+## Intégration continue
+
+La pull request n'est fusionnée que si les vérifications de l'intégration continue sont vertes.
+Un échec se reproduit en local avec `make check`.
