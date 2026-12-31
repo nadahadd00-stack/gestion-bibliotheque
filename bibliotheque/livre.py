@@ -1,3 +1,4 @@
+import os
 class Livre:
     """Un livre du catalogue."""
 
