@@ -2,7 +2,7 @@ import pytest
 
 
 def test_nouveau_livre_est_disponible(livre):
-    assert livre.disponible is False
+    assert livre.disponible is True
 
 
 def test_emprunter_rend_indisponible(livre):
