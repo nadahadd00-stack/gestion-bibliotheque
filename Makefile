@@ -41,7 +41,7 @@ venv: .venv
 
 .venv/.installed: pyproject.toml | .venv
 	$(BIN)/python -m pip install -e ".[dev]"
-	$(BIN)/python -c "from pathlib import Path; Path('.venv/.installed').touch()" '.venv/.installed' | Out-Null"
+	$(BIN)/python -c "from pathlib import Path; Path('.venv/.installed').touch()"
 
 install: .venv/.installed
 
